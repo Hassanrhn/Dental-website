@@ -1,6 +1,9 @@
 <title>کلینیک دندان‌پزشکی نیک</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>document.documentElement.dir = 'rtl'; document.documentElement.lang = 'fa';</script>
 <style>
+html{direction:rtl}
+[hidden]{display:none!important}
 /* Layout: soft pastel RTL page — pill nav, rounded hero panel with floating glass cards, bento services, booking widget borrowed from the app reference. Single light look by choice. */
 @font-face{font-family:"Yekan Bakh";src:url(fonts/YekanBakh-300.ttf) format("truetype");font-weight:300;font-display:swap}
 @font-face{font-family:"Yekan Bakh";src:url(fonts/YekanBakh-400.ttf) format("truetype");font-weight:400;font-display:swap}
@@ -55,6 +58,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero-card{position:relative;border-radius:var(--r-xl);overflow:hidden;background:radial-gradient(120% 120% at 15% 10%,#EDE9FF 0%,#DCEFFB 55%,#E3FAF1 100%);display:grid;grid-template-columns:1.05fr .95fr;min-height:560px}
 .hero-copy{padding:64px 56px;display:flex;flex-direction:column;justify-content:center;gap:22px;z-index:1}
 .hero h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.5px}
+.hero-copy .eyebrow{align-self:flex-start}
+.nav .btn{white-space:nowrap}
+@media (max-width:480px){.logo small{display:none}.nav .btn{padding:10px 14px;font-size:14px}.nav .btn .ic{display:none}}
 .hero h1 em{font-style:normal;color:var(--lav)}
 .hero-copy>p{color:var(--muted);font-size:17px;max-width:460px}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -64,17 +70,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .avatars span:first-child{margin-inline-start:0}
 .hero-art{position:relative;min-height:420px}
 .hero-art .blob{position:absolute;inset:40px 30px 0 30px;border-radius:220px 220px 32px 32px;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.35) 100%)}
-.hero-art .tooth{position:absolute;left:50%;bottom:30px;width:min(300px,62%);transform:translateX(-50%);filter:drop-shadow(0 30px 40px rgba(91,75,224,.25))}
+.hero-art .char{position:absolute;left:50%;bottom:0;height:94%;max-width:100%;object-fit:contain;object-position:bottom;transform:translateX(-50%);filter:drop-shadow(0 24px 30px rgba(91,75,224,.18))}
+.obj{position:absolute;width:86px;filter:drop-shadow(0 14px 18px rgba(31,27,77,.14));animation:bob 6s ease-in-out infinite}
+.obj.o1{top:9%;right:8%;width:76px;animation-delay:-2s}
+.obj.o2{top:42%;left:5%;width:84px;animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-4deg)}}
 .float{position:absolute;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:14px 16px;box-shadow:0 12px 30px rgba(31,27,77,.08);font-size:13px}
-.f-rate{top:70px;right:6%;display:flex;gap:10px;align-items:center}
+.f-rate{top:36px;left:4%;display:flex;gap:10px;align-items:center}
 .f-rate strong{font-size:26px;line-height:1}
-.f-slot{bottom:44px;left:5%;width:210px}
+.f-slot{bottom:28px;left:4%;width:210px}
 .f-slot .row{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
 .f-slot b{display:block;font-size:15px;margin-block:4px 10px}
 .f-slot .go{display:flex;gap:6px}
 .f-slot .go span{flex:1;text-align:center;border-radius:10px;padding:4px 0;background:var(--lav-50);color:var(--lav-d);font-weight:700}
 .f-slot .go span.on{background:var(--lav);color:#fff}
-.f-tag{top:46%;left:4%;display:flex;gap:8px;align-items:center;font-weight:700}
+.f-tag{bottom:120px;right:3%;display:flex;gap:8px;align-items:center;font-weight:700}
 .f-tag i{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px var(--mint-50)}
 @media (max-width:900px){.hero-card{grid-template-columns:1fr}.hero-copy{padding:40px 24px 8px}.hero-art{min-height:380px}}
 
@@ -89,15 +99,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto);gap:14px}
 .svc{border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;position:relative;transition:transform .25s}
 .svc:hover{transform:translateY(-4px)}
-.svc .ico{width:52px;height:52px;border-radius:16px;background:#fff;display:grid;place-items:center;color:var(--lav)}
-.svc .ico svg{width:28px;height:28px}
+.svc .ico{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(31,27,77,.12));transition:transform .3s}
+.svc:hover .ico{transform:translateY(-4px) rotate(-6deg)}
 .svc h3{font-size:20px}
 .svc p{color:var(--muted);font-size:14px}
 .svc .more{position:absolute;top:20px;left:20px;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .svc.big{grid-column:span 2;grid-row:span 2;background:var(--lav);color:#fff}
 .svc.big p{color:rgba(255,255,255,.82);max-width:340px;font-size:15px}
 .svc.big h3{font-size:30px}
-.svc.big .ico{background:rgba(255,255,255,.18);color:#fff}
+.svc.big .ico{width:150px;height:150px;align-self:flex-end}
 .svc.big .more{background:#fff;color:var(--lav)}
 .svc.big .tags{display:flex;flex-wrap:wrap;gap:8px}
 .svc.big .tags span{background:rgba(255,255,255,.16);padding:4px 12px;border-radius:99px;font-size:13px}
@@ -123,7 +133,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .docs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .doc{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:12px;display:flex;flex-direction:column;gap:14px}
 .doc .ph{aspect-ratio:4/3.4;max-width:100%;border-radius:18px;position:relative;overflow:hidden;display:grid;place-items:end center}
-.doc .ph svg{width:62%;height:auto}
+.doc .ph img{width:84%;height:auto;display:block;transition:transform .4s}
+.doc:hover .ph img{transform:scale(1.04)}
 .doc .ph .badge{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.85);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;display:flex;gap:4px;align-items:center}
 .doc .meta{padding:2px 8px 6px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .doc h3{font-size:18px}
@@ -143,12 +154,48 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .contact-list .ci{width:38px;height:38px;border-radius:12px;background:var(--lav-50);color:var(--lav);display:grid;place-items:center;flex:none}
 .contact-list b{display:block;font-size:15px}
 .contact-list span{color:var(--muted)}
-.widget{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:32px;display:flex;flex-direction:column;gap:20px;min-width:0}
-.widget h3{font-size:18px}
+.book-cta{background:var(--lav);color:#fff;border-radius:var(--r-xl);padding:40px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden;min-width:0}
+.book-cta h3{font-size:26px;max-width:320px}
+.book-cta p{color:rgba(255,255,255,.85);max-width:340px}
+.book-cta ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:360px}
+.book-cta li{background:rgba(255,255,255,.16);border-radius:99px;padding:4px 12px;font-size:13px}
+.book-cta .btn{align-self:flex-start;background:#fff;color:var(--lav-d);margin-top:auto}
+.book-cta .cal3d{position:absolute;left:-10px;bottom:-14px;width:min(240px,42%);filter:drop-shadow(0 20px 30px rgba(20,10,80,.3));transform:rotate(-8deg)}
+@media (max-width:900px){.book{grid-template-columns:1fr}.book-info,.book-cta{padding:26px 20px}.book-cta{padding-bottom:180px}}
+
+/* booking dialog */
+dialog.bk{width:min(760px,calc(100vw - 24px));max-height:min(92vh,860px);border:0;border-radius:28px;padding:0;background:var(--card);color:var(--ink);box-shadow:0 40px 100px rgba(31,27,77,.3);overflow:hidden;direction:rtl}
+dialog.bk[open]{display:flex;flex-direction:column;animation:pop .28s ease-out}
+dialog.bk::backdrop{background:rgba(31,27,77,.45);backdrop-filter:blur(6px)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.bk-head{padding:22px 26px 16px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.bk-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bk-top h2{font-size:20px}
+.bk-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;line-height:1}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;list-style:none;margin:0;padding:0}
+.stepper li{font-size:12px;color:var(--muted);display:grid;gap:6px}
+.stepper li::before{content:"";height:5px;border-radius:9px;background:var(--line)}
+.stepper li.on{color:var(--lav-d);font-weight:700}
+.stepper li.on::before,.stepper li.ok::before{background:var(--lav)}
+.bk-body{padding:22px 26px;overflow-y:auto;flex:1;min-height:0}
+.bk-body h3{font-size:17px;margin-bottom:4px}
+.bk-body .hint{color:var(--muted);font-size:14px;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:14px 12px;text-align:center;color:var(--ink);display:grid;justify-items:center;gap:6px;transition:border-color .2s,background .2s}
+.opt img{width:64px;height:64px;object-fit:contain}
+.opt b{font-size:15px}
+.opt small{color:var(--muted);font-size:12px}
+.opt:hover{border-color:var(--lav-100)}
+.opt[aria-pressed="true"]{border-color:var(--lav);background:var(--lav-50)}
+.docrow{display:grid;gap:10px}
+.docrow .opt{grid-template-columns:auto 1fr auto;justify-items:start;text-align:start;align-items:center;gap:14px}
+.docrow .opt .av{width:58px;height:58px;border-radius:50%;overflow:hidden;background:var(--lav-50);display:grid;place-items:end center}
+.docrow .opt .av img{width:100%;height:auto}
+.docrow .opt .nx{font-size:12px;color:#16805C;background:var(--mint-50);border-radius:99px;padding:4px 10px;white-space:nowrap}
 .lbl{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;color:var(--ink)}
 .lbl span{color:var(--muted);font-weight:500}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
-.chip{scroll-snap-align:start;flex:none;border:1px solid var(--line);background:#fff;border-radius:18px;padding:10px 14px;text-align:center;min-width:72px;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;margin-bottom:18px}
+.chip{scroll-snap-align:start;flex:none;border:1px solid var(--line);background:#fff;border-radius:18px;padding:10px 14px;text-align:center;min-width:76px;color:var(--ink)}
 .chip small{display:block;font-size:12px;color:var(--muted)}
 .chip b{font-size:18px}
 .chip[aria-pressed="true"]{background:var(--lav);border-color:var(--lav);color:#fff}
@@ -156,13 +203,34 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .chip:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
 .times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .times .chip{min-width:0;padding:10px 6px;font-weight:700}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fields input,.fields select{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);color:var(--ink)}
-.fields input:focus,.fields select:focus{outline:2px solid var(--lav);border-color:transparent}
-.widget .btn-pri{justify-content:center;padding:15px}
-.done{background:var(--mint-50);color:#13684B;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:500}
-@media (max-width:900px){.book{grid-template-columns:1fr}.book-info,.widget{padding:26px 20px}}
-@media (max-width:480px){.times{grid-template-columns:repeat(3,1fr)}.fields{grid-template-columns:1fr}}
+.tgroup{font-size:13px;color:var(--muted);margin:4px 0 8px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.fields label.full{grid-column:1/-1}
+.fields input,.fields textarea{width:100%;font:inherit;font-size:15px;font-weight:400;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);color:var(--ink)}
+.fields input:focus,.fields textarea:focus{outline:2px solid var(--lav);border-color:transparent}
+.fields input:user-invalid{border-color:#E0566B}
+.otp{font:inherit;font-size:30px;font-weight:800;letter-spacing:18px;text-align:center;direction:ltr;width:100%;max-width:320px;border:1.5px solid var(--line);border-radius:18px;padding:14px;background:var(--bg);color:var(--ink);display:block;margin:6px auto 12px}
+.otp:focus{outline:2px solid var(--lav)}
+.center{text-align:center}
+.linkbtn{border:0;background:none;color:var(--lav-d);font-weight:700;padding:4px}
+.linkbtn:disabled{color:var(--muted);font-weight:500;cursor:default}
+.done-art{width:150px;display:block;margin:0 auto 6px;filter:drop-shadow(0 16px 22px rgba(31,27,77,.15))}
+.track{display:inline-block;background:var(--mint-50);color:#13684B;border-radius:14px;padding:8px 18px;font-weight:800;font-size:20px;letter-spacing:2px;margin:10px 0 18px;direction:ltr}
+.summary{display:grid;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:start}
+.summary div{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;font-size:14px}
+.summary div+div{border-top:1px solid var(--line)}
+.summary span{color:var(--muted)}
+.bk-foot{padding:16px 26px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.bk-foot .sel{flex:1;min-width:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-foot .btn-pri:disabled{background:var(--lav-100);color:#fff;cursor:not-allowed;transform:none}
+.err{color:#C23A50;font-size:13px;margin-top:8px}
+@media (max-width:640px){
+  dialog.bk{width:100vw;max-width:100vw;max-height:94vh;margin:auto 0 0;border-radius:24px 24px 0 0}
+  .opts{grid-template-columns:1fr 1fr}.times{grid-template-columns:repeat(3,1fr)}.fields{grid-template-columns:1fr}
+  .bk-head,.bk-body{padding-inline:18px}.bk-foot{padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px))}
+  .stepper li{font-size:0}.stepper li.on{font-size:12px}
+}
 
 /* reviews */
 .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -227,7 +295,7 @@ footer{padding-block:48px 32px;color:var(--muted);font-size:14px}
       <li><a href="#reviews">نظرات بیماران</a></li>
       <li><a href="#faq">سؤالات متداول</a></li>
     </ul>
-    <a class="btn btn-pri" href="#booking"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span>نوبت‌دهی آنلاین</a>
+    <a class="btn btn-pri" href="#booking" data-book><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span>نوبت‌دهی آنلاین</a>
   </div>
 </header>
 
@@ -240,7 +308,7 @@ footer{padding-block:48px 32px;color:var(--muted);font-size:14px}
           <h1>لبخندی سالم و زیبا،<br>با درمانی <em>بی‌دغدغه</em></h1>
           <p>از معاینهٔ اولیه تا ایمپلنت و لمینت، همهٔ مراحل درمان را زیر نظر متخصص و با تجهیزات دیجیتال انجام می‌دهیم. طرح درمان و هزینه را پیش از شروع، شفاف با شما در میان می‌گذاریم.</p>
           <div class="hero-ctas">
-            <a class="btn btn-pri" href="#booking"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span>رزرو نوبت معاینه</a>
+            <a class="btn btn-pri" href="#booking" data-book><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span>رزرو نوبت معاینه</a>
             <a class="btn btn-ghost" href="#services"><span class="ic"><svg class="i"><use href="#i-arrow"/></svg></span>مشاهدهٔ خدمات</a>
           </div>
           <div class="hero-trust">
@@ -250,7 +318,9 @@ footer{padding-block:48px 32px;color:var(--muted);font-size:14px}
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="blob"></div>
-          <svg class="tooth" viewBox="0 0 120 130"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E7E3FF"/></linearGradient></defs><use href="#tooth" fill="url(#tg)" stroke="#CFC8FF" stroke-width="1.5"/><path d="M34 30c4-6 10-8 16-6" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><g fill="#7B6CF6"><path d="M92 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path d="M20 70l1.4 4 4 1.4-4 1.4-1.4 4-1.4-4-4-1.4 4-1.4Z" opacity=".6"/></g></svg>
+          <img class="char" src="img/hero.webp" alt="">
+          <img class="obj o1" src="img/i-braces.webp" alt="">
+          <img class="obj o2" src="img/i-shield.webp" alt="">
           <div class="float f-rate"><strong>۴٫۹</strong><div><div style="color:var(--star)">★★★★★</div>از ۱٬۲۰۰ نظر</div></div>
           <div class="float f-tag"><i></i>تصویربرداری دیجیتال</div>
           <div class="float f-slot"><div class="row"><span>اولین نوبت خالی</span><span>فردا</span></div><b>چهارشنبه ۱۲ آذر</b><div class="go"><span>۱۰:۰۰</span><span class="on">۱۶:۳۰</span><span>۱۸:۰۰</span></div></div>
@@ -272,18 +342,18 @@ footer{padding-block:48px 32px;color:var(--muted);font-size:14px}
         <p>درمان‌ها با برنامهٔ مشخص و هزینهٔ اعلام‌شده انجام می‌شوند. برای بیشتر خدمات، امکان پرداخت اقساطی هم وجود دارد.</p>
       </div>
       <div class="bento">
-        <a class="svc big" href="#booking">
+        <a class="svc big" href="#booking" data-book>
           <span class="more"><svg class="i"><use href="#i-arrow"/></svg></span>
-          <span class="ico"><svg class="i"><use href="#i-implant"/></svg></span>
+          <img class="ico" src="img/i-implant.webp" alt="">
           <div><h3>ایمپلنت دندان</h3><p style="margin-top:8px">جایگزینی دائمی دندان از دست‌رفته با پایه‌های تیتانیومی معتبر، طراحی دیجیتال و جراحی هدایت‌شده.</p></div>
           <div class="tags"><span>ایمپلنت فوری</span><span>All-on-4</span><span>پیوند استخوان</span></div>
         </a>
-        <a class="svc bg-mint" href="#booking"><span class="ico"><svg class="i"><use href="#i-spark"/></svg></span><div><h3>لمینت و کامپوزیت</h3><p>طراحی لبخند متناسب با چهرهٔ شما</p></div></a>
-        <a class="svc bg-sky" href="#booking"><span class="ico"><svg class="i"><use href="#i-brace"/></svg></span><div><h3>ارتودنسی</h3><p>براکت ثابت و الاینر شفاف</p></div></a>
-        <a class="svc bg-peach" href="#booking"><span class="ico"><svg class="i"><use href="#i-root"/></svg></span><div><h3>عصب‌کشی</h3><p>درمان ریشه با روتاری، در یک یا دو جلسه</p></div></a>
-        <a class="svc bg-lav" href="#booking"><span class="ico"><svg class="i"><use href="#i-clean"/></svg></span><div><h3>جرم‌گیری و بلیچینگ</h3><p>بهداشت و سفیدکردن دندان</p></div></a>
-        <a class="svc wide bg-sky" href="#booking" style="flex-direction:row;align-items:center"><span class="ico"><svg class="i"><use href="#i-kid"/></svg></span><div style="flex:1"><h3>دندان‌پزشکی کودکان</h3><p>محیطی آرام و دوستانه برای اولین تجربه‌های کودک در مطب</p></div></a>
-        <a class="svc wide bg-mint" href="#booking" style="flex-direction:row;align-items:center"><span class="ico"><svg class="i"><use href="#tooth"/></svg></span><div style="flex:1"><h3>ترمیم و روکش</h3><p>پر کردن، روکش زیرکونیا و بریج</p></div></a>
+        <a class="svc bg-mint" href="#booking" data-book><img class="ico" src="img/i-veneer.webp" alt=""><div><h3>لمینت و کامپوزیت</h3><p>طراحی لبخند متناسب با چهرهٔ شما</p></div></a>
+        <a class="svc bg-sky" href="#booking" data-book><img class="ico" src="img/i-braces.webp" alt=""><div><h3>ارتودنسی</h3><p>براکت ثابت و الاینر شفاف</p></div></a>
+        <a class="svc bg-peach" href="#booking" data-book><img class="ico" src="img/i-root.webp" alt=""><div><h3>عصب‌کشی</h3><p>درمان ریشه با روتاری، در یک یا دو جلسه</p></div></a>
+        <a class="svc bg-lav" href="#booking" data-book><img class="ico" src="img/i-brush.webp" alt=""><div><h3>جرم‌گیری و بلیچینگ</h3><p>بهداشت و سفیدکردن دندان</p></div></a>
+        <a class="svc wide bg-sky" href="#booking" data-book style="flex-direction:row;align-items:center"><img class="ico" src="img/i-kid.webp" alt=""><div style="flex:1"><h3>دندان‌پزشکی کودکان</h3><p>محیطی آرام و دوستانه برای اولین تجربه‌های کودک در مطب</p></div></a>
+        <a class="svc wide bg-mint" href="#booking" data-book style="flex-direction:row;align-items:center"><img class="ico" src="img/i-crown.webp" alt=""><div style="flex:1"><h3>ترمیم و روکش</h3><p>پر کردن، روکش زیرکونیا و بریج</p></div></a>
       </div>
     </div>
   </section>
@@ -314,16 +384,16 @@ footer{padding-block:48px 32px;color:var(--muted);font-size:14px}
       </div>
       <div class="docs">
         <article class="doc">
-          <div class="ph" style="background:linear-gradient(160deg,#E7E3FF,#F3F1FF)"><span class="badge"><span style="color:var(--star)">★</span> ۴٫۹</span><svg viewBox="0 0 200 200" fill="#B9B0FF"><use href="#person"/></svg></div>
-          <div class="meta"><div><h3>دکتر [نام پزشک]</h3><p>متخصص پروتزهای دندانی و ایمپلنت</p></div><a href="#booking" aria-label="رزرو نوبت با این پزشک"><svg class="i"><use href="#i-cal"/></svg></a></div>
+          <div class="ph" style="background:linear-gradient(160deg,#E7E3FF,#F3F1FF)"><span class="badge"><span style="color:var(--star)">★</span> ۴٫۹</span><img src="img/doc1.webp" alt="تصویر سه‌بعدی پزشک"></div>
+          <div class="meta"><div><h3>دکتر [نام پزشک]</h3><p>متخصص پروتزهای دندانی و ایمپلنت</p></div><a href="#booking" data-book aria-label="رزرو نوبت با این پزشک"><svg class="i"><use href="#i-cal"/></svg></a></div>
         </article>
         <article class="doc">
-          <div class="ph" style="background:linear-gradient(160deg,#D6F5E8,#E5F9F1)"><span class="badge"><span style="color:var(--star)">★</span> ۴٫۸</span><svg viewBox="0 0 200 200" fill="#8FDDBF"><use href="#person"/></svg></div>
-          <div class="meta"><div><h3>دکتر [نام پزشک]</h3><p>متخصص ارتودنسی</p></div><a href="#booking" aria-label="رزرو نوبت با این پزشک"><svg class="i"><use href="#i-cal"/></svg></a></div>
+          <div class="ph" style="background:linear-gradient(160deg,#D6F5E8,#E5F9F1)"><span class="badge"><span style="color:var(--star)">★</span> ۴٫۸</span><img src="img/doc2.webp" alt="تصویر سه‌بعدی پزشک"></div>
+          <div class="meta"><div><h3>دکتر [نام پزشک]</h3><p>متخصص ارتودنسی</p></div><a href="#booking" data-book aria-label="رزرو نوبت با این پزشک"><svg class="i"><use href="#i-cal"/></svg></a></div>
         </article>
         <article class="doc">
-          <div class="ph" style="background:linear-gradient(160deg,#D8ECF8,#E9F4FB)"><span class="badge"><span style="color:var(--star)">★</span> ۴٫۹</span><svg viewBox="0 0 200 200" fill="#9CCBE8"><use href="#person"/></svg></div>
-          <div class="meta"><div><h3>دکتر [نام پزشک]</h3><p>متخصص درمان ریشه (اندودانتیکس)</p></div><a href="#booking" aria-label="رزرو نوبت با این پزشک"><svg class="i"><use href="#i-cal"/></svg></a></div>
+          <div class="ph" style="background:linear-gradient(160deg,#D8ECF8,#E9F4FB)"><span class="badge"><span style="color:var(--star)">★</span> ۴٫۹</span><img src="img/doc3.webp" alt="تصویر سه‌بعدی پزشک"></div>
+          <div class="meta"><div><h3>دکتر [نام پزشک]</h3><p>متخصص درمان ریشه (اندودانتیکس)</p></div><a href="#booking" data-book aria-label="رزرو نوبت با این پزشک"><svg class="i"><use href="#i-cal"/></svg></a></div>
         </article>
       </div>
     </div>
@@ -336,31 +406,18 @@ footer{padding-block:48px 32px;color:var(--muted);font-size:14px}
         <h2>نوبت معاینه‌تان را همین حالا رزرو کنید</h2>
         <p>روز و ساعت دلخواهتان را انتخاب کنید. همکاران ما برای تأیید نهایی نوبت با شما تماس می‌گیرند.</p>
         <div class="contact-list">
-          <div><span class="ci"><svg class="i"><use href="#i-phone"/></svg></span><p><b dir="ltr" style="text-align:right">021 - 0000 0000</b><span>تلفن پذیرش</span></p></div>
+          <div><span class="ci"><svg class="i"><use href="#i-phone"/></svg></span><p><b><bdi dir="ltr">021 - 0000 0000</bdi></b><span>تلفن پذیرش</span></p></div>
           <div><span class="ci"><svg class="i"><use href="#i-clock"/></svg></span><p><b>شنبه تا پنجشنبه، ۹ تا ۲۱</b><span>جمعه‌ها تعطیل</span></p></div>
           <div><span class="ci"><svg class="i"><use href="#i-pin"/></svg></span><p><b>تهران، [آدرس کلینیک]</b><span>پارکینگ اختصاصی برای بیماران</span></p></div>
         </div>
       </div>
-      <form class="widget" id="bookForm">
-        <h3>انتخاب زمان مراجعه</h3>
-        <div>
-          <div class="lbl">روز <span>آذر ۱۴۰۵</span></div>
-          <div class="chips" id="days" role="group" aria-label="روز مراجعه"></div>
-        </div>
-        <div>
-          <div class="lbl">ساعت</div>
-          <div class="times" id="times" role="group" aria-label="ساعت مراجعه"></div>
-        </div>
-        <div class="fields">
-          <input id="fname" name="fname" placeholder="نام و نام خانوادگی" required autocomplete="name">
-          <input id="fphone" name="fphone" placeholder="شمارهٔ موبایل" required inputmode="tel" pattern="[0-9۰-۹]{11}" title="شمارهٔ موبایل ۱۱ رقمی" autocomplete="tel">
-          <select id="fservice" name="fservice" style="grid-column:1/-1">
-            <option>معاینه و مشاوره</option><option>ایمپلنت</option><option>لمینت و کامپوزیت</option><option>ارتودنسی</option><option>عصب‌کشی</option><option>جرم‌گیری و بلیچینگ</option><option>دندان‌پزشکی کودکان</option>
-          </select>
-        </div>
-        <button class="btn btn-pri" type="submit">ثبت درخواست نوبت</button>
-        <p class="done" id="done" hidden></p>
-      </form>
+      <div class="book-cta">
+        <h3>رزرو آنلاین در پنج قدم ساده</h3>
+        <p>خدمت، پزشک و زمان را انتخاب کنید، شمارهٔ موبایل را تأیید کنید و کد پیگیری نوبت را بگیرید.</p>
+        <ol><li>خدمت</li><li>پزشک</li><li>روز و ساعت</li><li>مشخصات</li><li>کد تأیید</li></ol>
+        <button class="btn" type="button" data-book><span class="ic" style="background:var(--lav-50)"><svg class="i"><use href="#i-cal"/></svg></span>شروع نوبت‌دهی</button>
+        <img class="cal3d" src="img/i-calendar.webp" alt="">
+      </div>
     </div>
   </section>
 
@@ -394,45 +451,123 @@ footer{padding-block:48px 32px;color:var(--muted);font-size:14px}
     <div class="wrap">
       <div class="cta">
         <div><h2>سؤالی دارید یا نوبت فوری می‌خواهید؟</h2><p>کارشناسان پذیرش هر روز از ساعت ۹ تا ۲۱ پاسخگوی شما هستند.</p></div>
-        <a class="btn btn-pri" href="#booking"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span>رزرو نوبت</a>
+        <a class="btn btn-pri" href="#booking" data-book><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span>رزرو نوبت</a>
       </div>
     </div>
   </section>
 </main>
 
+
+<dialog class="bk" id="bk" aria-labelledby="bkTitle">
+  <div class="bk-head">
+    <div class="bk-top"><h2 id="bkTitle">نوبت‌دهی آنلاین</h2><button class="bk-x" type="button" id="bkClose" aria-label="بستن">×</button></div>
+    <ol class="stepper" id="stepper"><li>خدمت</li><li>پزشک</li><li>روز و ساعت</li><li>مشخصات</li><li>کد تأیید</li></ol>
+  </div>
+  <div class="bk-body" id="bkBody">
+    <div data-step="0"><h3>چه خدمتی نیاز دارید؟</h3><p class="hint">اگر مطمئن نیستید، «معاینه و مشاوره» را انتخاب کنید.</p><div class="opts" id="svcOpts"></div></div>
+    <div data-step="1" hidden><h3>پزشک موردنظرتان را انتخاب کنید</h3><p class="hint">اولین نوبت خالی هر پزشک کنار نامش آمده است.</p><div class="docrow" id="docOpts"></div></div>
+    <div data-step="2" hidden><h3>روز و ساعت مراجعه</h3><p class="hint">ساعت‌های خط‌خورده پیش‌تر رزرو شده‌اند.</p>
+      <div class="lbl">روز <span>آذر ۱۴۰۵</span></div><div class="chips" id="days" role="group" aria-label="روز مراجعه"></div>
+      <div class="lbl">ساعت</div><p class="tgroup">صبح</p><div class="times" id="timesAm" role="group" aria-label="ساعت‌های صبح"></div><p class="tgroup" style="margin-top:14px">عصر</p><div class="times" id="timesPm" role="group" aria-label="ساعت‌های عصر"></div></div>
+    <form data-step="3" hidden id="infoForm" novalidate><h3>مشخصات بیمار</h3><p class="hint">کد تأیید به همین شماره پیامک می‌شود.</p>
+      <div class="fields">
+        <label>نام و نام خانوادگی<input id="fname" required autocomplete="name" placeholder="مثلاً سارا محمدی"></label>
+        <label>شمارهٔ موبایل<input id="fphone" required inputmode="numeric" autocomplete="tel" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" dir="ltr" style="text-align:right"></label>
+        <label>کد ملی (اختیاری)<input id="fnid" inputmode="numeric" placeholder="۱۰ رقم" dir="ltr" style="text-align:right"></label>
+        <label>اولین مراجعه؟<span style="display:flex;gap:16px;font-weight:400;padding-top:10px"><span><input type="radio" name="first" id="first1" checked style="width:auto"> بله</span><span><input type="radio" name="first" id="first0" style="width:auto"> خیر</span></span></label>
+        <label class="full">توضیحات (اختیاری)<textarea id="fnote" rows="2" placeholder="مثلاً درد دندان از دو روز پیش"></textarea></label>
+      </div><p class="err" id="infoErr" hidden></p></form>
+    <div data-step="4" hidden class="center"><h3>کد تأیید را وارد کنید</h3><p class="hint">کد ۵ رقمی به شمارهٔ <bdi id="otpPhone" dir="ltr"></bdi> پیامک شد. <button class="linkbtn" type="button" data-go="3">ویرایش شماره</button></p>
+      <input class="otp" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="5" aria-label="کد تأیید ۵ رقمی">
+      <p style="font-size:13px;color:var(--muted)">در این نمونه هر کد ۵ رقمی پذیرفته می‌شود.</p>
+      <button class="linkbtn" type="button" id="resend" disabled></button><p class="err" id="otpErr" hidden></p></div>
+    <div data-step="5" hidden class="center"><img class="done-art" src="img/i-calendar.webp" alt=""><h3 style="font-size:22px">نوبت شما ثبت شد</h3><p class="hint" style="margin:6px 0 0">پیامک یادآوری یک روز قبل از نوبت برایتان ارسال می‌شود.</p><div class="track" id="track"></div><div class="summary" id="summary"></div></div>
+  </div>
+  <div class="bk-foot" id="bkFoot"><button class="btn btn-ghost" type="button" id="bkBack">قبلی</button><span class="sel" id="bkSel"></span><button class="btn btn-pri" type="button" id="bkNext">ادامه</button></div>
+</dialog>
+
 <footer>
   <div class="wrap foot">
     <span>© ۱۴۰۵ کلینیک دندان‌پزشکی نیک. همهٔ حقوق محفوظ است.</span>
-    <nav aria-label="پیوندهای پایانی"><a href="#services">خدمات</a><a href="#doctors">پزشکان</a><a href="#booking">نوبت‌دهی</a><a href="#faq">سؤالات متداول</a></nav>
+    <nav aria-label="پیوندهای پایانی"><a href="#services">خدمات</a><a href="#doctors">پزشکان</a><a href="#booking" data-book>نوبت‌دهی</a><a href="#faq">سؤالات متداول</a></nav>
   </div>
 </footer>
 
 <script>
-const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-// sample week starting 11 Azar 1405 (Wed 2 Dec 2026); Friday closed
+const fa = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const en = s => String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const IMG = {'doc1': 'img/doc1.webp', 'doc2': 'img/doc2.webp', 'doc3': 'img/doc3.webp', 'i-implant': 'img/i-implant.webp', 'i-veneer': 'img/i-veneer.webp', 'i-braces': 'img/i-braces.webp', 'i-root': 'img/i-root.webp', 'i-brush': 'img/i-brush.webp', 'i-kid': 'img/i-kid.webp', 'i-crown': 'img/i-crown.webp', 'i-calendar': 'img/i-calendar.webp', 'i-shield': 'img/i-shield.webp'};  // literal paths so the build can inline them
+const $ = id => document.getElementById(id);
+const services = [['معاینه و مشاوره','shield','۳۰ دقیقه'],['ایمپلنت','implant','۶۰ دقیقه'],['لمینت و کامپوزیت','veneer','۹۰ دقیقه'],['ارتودنسی','braces','۴۵ دقیقه'],['عصب‌کشی','root','۶۰ دقیقه'],['جرم‌گیری و بلیچینگ','brush','۴۵ دقیقه'],['کودکان','kid','۳۰ دقیقه'],['ترمیم و روکش','crown','۴۵ دقیقه']];
+const doctors = [['اولین نوبت خالی','',' هر پزشکی که زودتر وقت دارد','فردا'],['دکتر [نام پزشک]','doc1','پروتز و ایمپلنت · ★ ۴٫۹','فردا'],['دکتر [نام پزشک]','doc2','ارتودنسی · ★ ۴٫۸','شنبه'],['دکتر [نام پزشک]','doc3','درمان ریشه · ★ ۴٫۹','فردا']];
+// sample week from 11 Azar 1405 (Wed 2 Dec 2026); Friday closed
 const days = [['چهارشنبه',11],['پنجشنبه',12],['جمعه',13,1],['شنبه',14],['یکشنبه',15],['دوشنبه',16],['سه‌شنبه',17]];
-const times = ['۹:۳۰','۱۰:۳۰','۱۲:۰۰','۱۶:۳۰','۱۷:۳۰','۱۸:۰۰','۱۹:۰۰','۲۰:۰۰'];
-const taken = new Set(['۱۲:۰۰','۱۹:۰۰']);
-const pick = (box, btn) => { box.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b === btn)); };
-const dBox = document.getElementById('days'), tBox = document.getElementById('times');
-days.forEach(([name, d, closed], i) => {
+const am = ['۹:۰۰','۹:۳۰','۱۰:۳۰','۱۱:۰۰','۱۲:۰۰'], pm = ['۱۶:۰۰','۱۶:۳۰','۱۷:۳۰','۱۸:۰۰','۱۹:۰۰','۲۰:۰۰','۲۰:۳۰'];
+const taken = new Set(['۱۰:۳۰','۱۲:۰۰','۱۸:۰۰','۲۰:۳۰']);
+const st = { step: 0, svc: null, doc: null, day: null, time: null };
+
+function choice(box, label, html, key, value, cls = 'opt', disabled = false) {
   const b = document.createElement('button');
-  b.type = 'button'; b.className = 'chip'; b.disabled = !!closed;
-  b.setAttribute('aria-pressed', i === 1); b.dataset.v = name + ' ' + fa(d) + ' آذر';
-  b.innerHTML = `<small>${name}</small><b>${fa(d)}</b>`;
-  b.onclick = () => pick(dBox, b); dBox.append(b);
-});
-times.forEach(t => {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'chip'; b.textContent = t; b.dataset.v = t;
-  b.disabled = taken.has(t); b.setAttribute('aria-pressed', t === '۱۶:۳۰');
-  b.onclick = () => pick(tBox, b); tBox.append(b);
-});
-document.getElementById('bookForm').addEventListener('submit', e => {
+  b.type = 'button'; b.className = cls; b.innerHTML = html; b.disabled = disabled;
+  b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', label);
+  b.onclick = () => { box.closest('[data-step]').querySelectorAll('[aria-pressed]').forEach(x => { if (x.parentElement === box) x.setAttribute('aria-pressed', x === b) }); st[key] = value; render(); };
+  box.append(b);
+}
+services.forEach(([n, ic, d]) => choice($('svcOpts'), n, `<img src="${IMG['i-' + ic]}" alt=""><b>${n}</b><small>حدود ${d}</small>`, 'svc', n));
+doctors.forEach(([n, img, sub, next], i) => choice($('docOpts'), n, `<span class="av">${img ? `<img src="${IMG[img]}" alt="">` : '<svg class="i" style="width:28px;height:28px;color:var(--lav);align-self:center"><use href="#i-clock"/></svg>'}</span><span><b>${n}</b><br><small>${sub}</small></span><span class="nx">اولین نوبت: ${next}</span>`, 'doc', i ? n : 'اولین نوبت خالی'));
+days.forEach(([n, d, closed]) => choice($('days'), n + ' ' + fa(d) + ' آذر', `<small>${n}</small><b>${fa(d)}</b>`, 'day', n + ' ' + fa(d) + ' آذر', 'chip', !!closed));
+[[am, 'timesAm'], [pm, 'timesPm']].forEach(([list, id]) => list.forEach(t => choice($(id), t, t, 'time', t, 'chip', taken.has(t))));
+// time buttons live in two boxes but are one choice
+['timesAm', 'timesPm'].forEach(id => $(id).addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) document.querySelectorAll('#timesAm .chip,#timesPm .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+
+const ready = () => [st.svc, st.doc, st.day && st.time, true, en($('otp').value).length === 5][st.step];
+function render() {
+  document.querySelectorAll('#bkBody [data-step]').forEach(p => p.hidden = +p.dataset.step !== st.step);
+  [...$('stepper').children].forEach((li, i) => { li.className = i < st.step ? 'ok' : i === st.step ? 'on' : ''; });
+  $('stepper').hidden = st.step === 5;
+  $('bkBack').hidden = st.step === 0 || st.step === 5;
+  $('bkNext').textContent = ['ادامه', 'ادامه', 'ادامه', 'دریافت کد تأیید', 'تأیید و ثبت نوبت', 'بستن'][st.step];
+  $('bkNext').disabled = !ready();
+  $('bkSel').textContent = st.step < 5 ? [st.svc, st.doc, st.day && st.time && st.day + '، ساعت ' + st.time].filter(Boolean).join(' · ') : '';
+}
+let timer;
+function startResend() {
+  let s = 120; clearInterval(timer);
+  const tick = () => { $('resend').disabled = s > 0; $('resend').textContent = s > 0 ? `ارسال دوباره تا ${fa(Math.floor(s / 60))}:${fa(String(s % 60).padStart(2, '0'))}` : 'ارسال دوباره کد'; if (s-- <= 0) clearInterval(timer); };
+  tick(); timer = setInterval(tick, 1000);
+}
+function go(n) { st.step = n; render(); $('bkBody').scrollTop = 0; if (n === 4) { startResend(); $('otp').focus(); } }
+$('resend').onclick = startResend;
+$('otp').oninput = e => { e.target.value = en(e.target.value).replace(/\D/g, '').slice(0, 5); $('otpErr').hidden = true; render(); };
+$('bkBack').onclick = () => go(st.step - 1);
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+$('bkNext').onclick = () => {
+  if (st.step === 3) {
+    const name = $('fname').value.trim(), phone = en($('fphone').value).replace(/\D/g, ''), nid = en($('fnid').value).replace(/\D/g, '');
+    const err = !name ? 'نام و نام خانوادگی را وارد کنید.' : !/^09\d{9}$/.test(phone) ? 'شمارهٔ موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود.' : nid && nid.length !== 10 ? 'کد ملی باید ۱۰ رقم باشد.' : '';
+    $('infoErr').textContent = err; $('infoErr').hidden = !err;
+    if (err) return;
+    $('otpPhone').textContent = fa(phone.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3'));
+  }
+  if (st.step === 4) {
+    const code = 'NK-' + fa(Math.floor(100000 + Math.random() * 900000));
+    $('track').textContent = code;
+    $('summary').innerHTML = [['خدمت', st.svc], ['پزشک', st.doc], ['زمان', st.day + '، ساعت ' + st.time], ['بیمار', $('fname').value.trim()], ['نشانی', 'تهران، [آدرس کلینیک]']].map(([k, v]) => `<div><span>${k}</span><b></b></div>`).join('');
+    [...$('summary').children].forEach((r, i) => r.querySelector('b').textContent = [st.svc, st.doc, st.day + '، ساعت ' + st.time, $('fname').value.trim(), 'تهران، [آدرس کلینیک]'][i]);
+  }
+  if (st.step === 5) return $('bk').close();
+  go(st.step + 1);
+};
+$('bkClose').onclick = () => $('bk').close();
+$('bk').addEventListener('click', e => { if (e.target === $('bk')) $('bk').close(); });
+$('bk').addEventListener('close', () => { if (st.step === 5) { Object.assign(st, { step: 0, svc: null, doc: null, day: null, time: null }); document.querySelectorAll('#bk [aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed', 'false')); $('infoForm').reset(); $('otp').value = ''; } });
+document.querySelectorAll('[data-book]').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
-  const d = dBox.querySelector('[aria-pressed="true"]').dataset.v, t = tBox.querySelector('[aria-pressed="true"]').dataset.v;
-  const out = document.getElementById('done');
-  out.textContent = `درخواست نوبت برای ${d}، ساعت ${t} ثبت شد. پذیرش برای تأیید با شما تماس می‌گیرد. (نمونهٔ طراحی)`;
-  out.hidden = false;
-});
+  const svc = a.closest('.svc')?.querySelector('h3')?.textContent;
+  const match = svc && services.find(s => svc.includes(s[0]) || s[0].includes(svc));
+  if (match && st.step === 0) { const b = [...$('svcOpts').children].find(x => x.getAttribute('aria-label') === match[0]); b?.click(); go(1); }
+  else render();
+  $('bk').showModal();
+}));
+render();
 </script>
